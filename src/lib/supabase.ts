@@ -140,6 +140,23 @@ export async function getPricingTables(): Promise<PricingTables> {
   return { airport, charter };
 }
 
+// Charter cross-region surcharge rates (NT$/km beyond free_km) per vehicle type.
+// Same table the backend /api/pricing/charter-surcharge uses.
+export type CrossRegionRates = { freeKm: number; rates: Record<string, number> };
+
+const CROSS_REGION_FALLBACK: CrossRegionRates = { freeKm: 50, rates: { S: 4, M: 8, L: 12, XL: 16 } };
+
+export async function getCrossRegionRates(): Promise<CrossRegionRates> {
+  const rows = await safeJson<{ vehicle_type: string; rate_per_km: number; free_km: number }[]>(
+    `${SUPABASE_URL}/cross_region_km_rates?country=eq.TW&is_active=eq.true&select=vehicle_type,rate_per_km,free_km`,
+    []
+  );
+  if (!rows.length) return CROSS_REGION_FALLBACK;
+  const rates: Record<string, number> = {};
+  for (const r of rows) rates[r.vehicle_type] = Number(r.rate_per_km);
+  return { freeKm: Number(rows[0].free_km) || 50, rates };
+}
+
 // Taoyuan (TPE) ⇄ Taipei City transfer prices per vehicle type — the cheapest
 // Taipei district, used as the "from" price on the airport comparison page.
 export type TaipeiTpePrices = Record<'S' | 'M' | 'L' | 'XL', number>;

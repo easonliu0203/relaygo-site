@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { getPricingTables } from '@/lib/supabase';
+import { getPricingTables, getCrossRegionRates } from '@/lib/supabase';
 import {
   locales,
   localePathMap,
@@ -68,6 +68,25 @@ export async function generateMetadata({
 const AIRPORT_KEYS = ['tpe', 'tsa', 'rmq', 'khh'] as const;
 const VEHICLE_ORDER = ['S', 'M', 'L', 'XL'];
 
+// 跨區費舉例：台北市 → 新竹市，跟後端 /api/pricing/charter-surcharge 同一套算法
+// （城市中心直線距離 × 1.3 路程係數，超過 free_km 的部分 × 每公里費率）
+const TAIPEI_CENTER = { lat: 25.033, lng: 121.5654 };
+const HSINCHU_CENTER = { lat: 24.8138, lng: 120.9675 };
+const ROAD_FACTOR = 1.3;
+
+function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
+  const R = 6371;
+  const rad = (d: number) => (d * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat);
+  const dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+}
+
+function fill(template: string, vars: Record<string, string | number>) {
+  return template.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+}
+
 function nt(n: number) {
   return `NT$${n.toLocaleString('en-US')}`;
 }
@@ -78,7 +97,15 @@ export default async function PricingPage({ params }: { params: { lang: string }
   const langPrefix = localePathMap[locale] ? `/${localePathMap[locale]}` : '';
   const canonical = `https://relaygo.pro${langPrefix}/pricing`;
 
-  const pricing = await getPricingTables();
+  const [pricing, crossRegion] = await Promise.all([getPricingTables(), getCrossRegionRates()]);
+  const exampleRoadKm = haversineKm(TAIPEI_CENTER, HSINCHU_CENTER) * ROAD_FACTOR;
+  const exampleExcessKm = Math.max(0, exampleRoadKm - crossRegion.freeKm);
+  const fullWidth = locale === 'zh-TW' || locale === 'zh-CN' || locale === 'ja';
+  const surchargeVars = {
+    free: crossRegion.freeKm,
+    km: Math.round(exampleRoadKm),
+    excess: Math.round(exampleExcessKm),
+  };
   const airportTypes = VEHICLE_ORDER.filter((v) => pricing.airport[v]);
   const charterTypes = VEHICLE_ORDER.filter((v) => pricing.charter[v]);
   // 6-hour column only when some vehicle actually has a 6h rate.
@@ -243,7 +270,21 @@ export default async function PricingPage({ params }: { params: { lang: string }
           <p className="pricing-page-note">{t('charterNote')}</p>
 
           <h2 className="pricing-page-h2">{t('surchargeH2')}</h2>
-          <p className="pricing-page-body">{t('surchargeDesc')}</p>
+          <p className="pricing-page-body">{fill(t('surchargeDesc'), surchargeVars)}</p>
+          <p className="pricing-page-body">{fill(t('surchargeExample'), surchargeVars)}</p>
+          <ul className="pricing-included">
+            {VEHICLE_ORDER.filter((vt) => crossRegion.rates[vt]).map((vt) => (
+              <li key={vt}>
+                {VEHICLE_NAMES[vt][locale]}
+                {fullWidth ? '：' : ': '}
+                {nt(Math.round(exampleExcessKm * crossRegion.rates[vt]))}
+                {fullWidth ? '（' : ' ('}
+                {fill(t('surchargePerKm'), { rate: crossRegion.rates[vt] })}
+                {fullWidth ? '）' : ')'}
+              </li>
+            ))}
+          </ul>
+          <p className="pricing-page-note">{t('surchargeNote')}</p>
 
           <h2 className="pricing-page-h2">{t('includedH2')}</h2>
           <ul className="pricing-included">

@@ -216,27 +216,76 @@ export const UI: Record<string, L> = {
     id: 'Cara Menghitung Biaya Lintas Wilayah',
     fil: 'Paano Kinakalkula ang Cross-Region Fee',
   },
+  // {free} = 免費公里數（cross_region_km_rates.free_km）
   surchargeDesc: {
     'zh-TW':
-      '包車旅遊前 50 公里免收跨區費，超出部分才按公里計費。若同時加購機場接送，跨區費全免。',
+      '包車行程以「行程所在的城市」為中心計算。上車、下車和行程中停靠的地點都在這個城市附近，就不用付跨區費；只要有地點離行程城市比較遠，路程超過 {free} 公里的部分才按公里加收。',
     'zh-CN':
-      '包车旅游前 50 公里免收跨区费，超出部分才按公里计费。若同时加购机场接送，跨区费全免。',
+      '包车行程以“行程所在城市”为中心计算。上车点、下车点和行程中途停靠的地点都在这座城市附近，就不收跨区费；只要有地点离行程城市较远，路程超过 {free} 公里的部分才按公里加收。',
     en:
-      'The first 50 km of a day tour carries no cross-region fee; only the distance beyond that is charged per kilometre. Add an airport transfer to the same booking and the cross-region fee is waived entirely.',
+      'Each charter is priced around the city your tour is in. If your pick-up, drop-off and every stop along the way are near that city, there is no cross-region fee. Only when a place is farther away is the distance beyond {free} km charged per kilometre.',
     ja:
-      '貸切観光は最初の50kmまでエリア外料金がかかりません。超過分のみ1kmあたりで加算されます。同じご予約に空港送迎を追加された場合、エリア外料金は全額免除です。',
+      '貸切ツアーは「ツアーの目的地の都市」を中心に計算します。乗車地・降車地・途中の立ち寄り先がすべてその都市の周辺なら、エリア外料金はかかりません。どこかが都市から離れている場合のみ、{free}kmを超えた距離に1kmごとの料金がかかります。',
     ko:
-      '일일 투어는 첫 50km까지 지역 외 요금이 없으며, 초과 거리에 대해서만 km당 요금이 부과됩니다. 같은 예약에 공항 픽업을 추가하면 지역 외 요금은 전액 면제됩니다.',
+      '전세 투어는 「투어 지역 도시」를 기준으로 계산합니다. 탑승지, 하차지, 중간 경유지가 모두 그 도시 근처라면 지역 외 요금은 없습니다. 어느 한 곳이라도 도시에서 멀리 떨어져 있을 때만 {free}km를 넘는 거리에 대해 km당 요금이 부과됩니다.',
     th:
-      'ทัวร์เหมา 50 กิโลเมตรแรกไม่มีค่าข้ามเขต คิดเฉพาะระยะที่เกินเป็นรายกิโลเมตร หากจองรับส่งสนามบินพร้อมกัน จะยกเว้นค่าข้ามเขตทั้งหมด',
+      'ทัวร์เหมารถคิดจาก "เมืองที่ไปเที่ยว" เป็นศูนย์กลาง ถ้าจุดรับ จุดส่ง และจุดแวะระหว่างทางอยู่ใกล้เมืองนั้นทั้งหมด จะไม่มีค่าข้ามเขต แต่ถ้ามีจุดใดอยู่ไกลจากเมืองนั้น จะคิดเพิ่มเป็นรายกิโลเมตรเฉพาะระยะทางที่เกิน {free} กม.',
     vi:
-      '50 km đầu tiên của tour ngày không tính phí liên vùng; chỉ quãng đường vượt quá mới tính theo km. Đặt thêm dịch vụ đưa đón sân bay trong cùng đơn thì được miễn hoàn toàn phí liên vùng.',
+      'Tour thuê xe được tính theo “thành phố nơi diễn ra tour”. Nếu điểm đón, điểm trả và các điểm dừng trên đường đều gần thành phố đó thì không mất phí liên vùng. Chỉ khi có điểm nằm xa thành phố, phần quãng đường vượt quá {free} km mới tính phí theo km.',
     ms:
-      '50 km pertama tur sehari tidak dikenakan caj merentas kawasan; hanya jarak selebihnya dikira setiap kilometer. Tambah transfer lapangan terbang dalam tempahan yang sama dan caj ini dikecualikan sepenuhnya.',
+      'Caj sewa kereta dikira berdasarkan bandar lokasi tur anda. Jika tempat ambil, tempat turun dan semua persinggahan sepanjang perjalanan berada berhampiran bandar itu, tiada caj merentas kawasan. Hanya jika ada lokasi yang lebih jauh, jarak melebihi {free} km dikenakan caj setiap kilometer.',
     id:
-      '50 km pertama tur harian tidak dikenakan biaya lintas wilayah; hanya jarak selebihnya yang dihitung per kilometer. Tambahkan antar jemput bandara pada pesanan yang sama dan biaya ini dibebaskan sepenuhnya.',
+      'Biaya charter dihitung dari kota tempat tur Anda berlangsung. Jika titik jemput, titik antar, dan semua tempat singgah di perjalanan berada dekat kota tersebut, tidak ada biaya lintas wilayah. Hanya jika ada lokasi yang lebih jauh, jarak yang melebihi {free} km dikenakan biaya per kilometer.',
     fil:
-      'Ang unang 50 km ng day tour ay walang cross-region fee; ang lampas lang doon ang siningil kada kilometro. Magdagdag ng airport transfer sa parehong booking at libre na ang cross-region fee.',
+      'Ang charter ay kinukuwenta base sa lungsod kung saan ang tour mo. Kung malapit sa lungsod na iyon ang pick-up, drop-off at lahat ng stop sa daan, walang cross-region fee. Kapag may lugar na malayo, ang distansyang lampas sa {free} km lang ang sisingilin kada kilometro.',
+  },
+  // {km} = 台北市→新竹市估算路程；{free}；{excess} = 超出公里數
+  surchargeExample: {
+    'zh-TW': '舉例：在台北市上車，包新竹的行程。台北市到新竹市路程約 {km} 公里，超過 {free} 公里的約 {excess} 公里要收跨區費：',
+    'zh-CN': '举例：在台北市上车，包新竹的行程。台北市到新竹市路程约 {km} 公里，超过 {free} 公里的约 {excess} 公里需收跨区费：',
+    en: 'Example: you are picked up in Taipei City for a Hsinchu tour. Taipei to Hsinchu is about {km} km by road, so the roughly {excess} km beyond {free} km is charged:',
+    ja: '例：台北市で乗車し、新竹のツアーを貸切る場合。台北市から新竹市までは道のりで約{km}km、{free}kmを超える約{excess}km分にエリア外料金がかかります：',
+    ko: '예시: 타이베이시에서 탑승해 신주 투어를 이용하는 경우, 타이베이시→신주시는 도로 거리 약 {km}km로 {free}km를 넘는 약 {excess}km에 지역 외 요금이 부과됩니다:',
+    th: 'ตัวอย่าง: ขึ้นรถที่เมืองไทเป แล้วเหมาทัวร์ซินจู๋ ไทเปถึงซินจู๋ระยะทางถนนประมาณ {km} กม. ส่วนที่เกิน {free} กม. ประมาณ {excess} กม. จะคิดค่าข้ามเขต:',
+    vi: 'Ví dụ: bạn lên xe ở thành phố Đài Bắc để đi tour Tân Trúc. Đài Bắc đến Tân Trúc khoảng {km} km đường bộ, nên khoảng {excess} km vượt quá {free} km sẽ tính phí liên vùng:',
+    ms: 'Contoh: anda diambil di Bandar Taipei untuk tur Hsinchu. Jarak jalan raya Taipei ke Hsinchu kira-kira {km} km, jadi kira-kira {excess} km yang melebihi {free} km dikenakan caj:',
+    id: 'Contoh: Anda dijemput di Kota Taipei untuk tur Hsinchu. Jarak jalan Taipei ke Hsinchu sekitar {km} km, jadi sekitar {excess} km yang melebihi {free} km dikenakan biaya:',
+    fil: 'Halimbawa: susunduin ka sa Taipei City para sa Hsinchu tour. Mga {km} km ang biyahe mula Taipei hanggang Hsinchu, kaya ang mga {excess} km na lampas sa {free} km ang sisingilin:',
+  },
+  // {rate} = 每公里費率
+  surchargePerKm: {
+    'zh-TW': '每公里 NT${rate}',
+    'zh-CN': '每公里 NT${rate}',
+    en: 'NT${rate}/km',
+    ja: '1kmあたりNT${rate}',
+    ko: 'km당 NT${rate}',
+    th: 'กม. ละ NT${rate}',
+    vi: 'NT${rate}/km',
+    ms: 'NT${rate}/km',
+    id: 'NT${rate}/km',
+    fil: 'NT${rate}/km',
+  },
+  surchargeNote: {
+    'zh-TW':
+      'APP 下單時會依上、下車地點自動算出跨區費並列在付款頁面；行程中停靠的地點如果比較遠，這部分由司機在現場依實際路程收取。同一筆訂單加購機場接送，跨區費全免。',
+    'zh-CN':
+      'App 下单时会根据上、下车地点自动算出跨区费并列在付款页面；行程中途停靠的地点如果较远，这部分由司机在现场按实际路程收取。同一笔订单加购机场接送，跨区费全免。',
+    en:
+      'When you book in the app, the cross-region fee for your pick-up and drop-off points is calculated automatically and shown on the payment page. If a stop along the way is farther out, that part is collected by the driver on the day, based on the actual route. Add an airport transfer to the same booking and the cross-region fee is waived entirely.',
+    ja:
+      'アプリでご予約の際、乗車地・降車地にもとづくエリア外料金は自動で計算され、お支払い画面に表示されます。途中の立ち寄り先が遠い場合、その分は当日ドライバーが実際の走行ルートにもとづいて現地で頂戴します。同じご予約に空港送迎を追加された場合、エリア外料金は全額免除です。',
+    ko:
+      '앱에서 예약하면 탑승지와 하차지 기준의 지역 외 요금이 자동으로 계산되어 결제 화면에 표시됩니다. 중간 경유지가 멀리 있는 경우 그 부분은 당일 기사님이 실제 경로에 따라 현장에서 받습니다. 같은 예약에 공항 픽업을 추가하면 지역 외 요금은 전액 면제됩니다.',
+    th:
+      'เมื่อจองในแอป ระบบจะคำนวณค่าข้ามเขตจากจุดรับและจุดส่งให้อัตโนมัติ และแสดงในหน้าชำระเงิน หากจุดแวะระหว่างทางอยู่ไกล ส่วนนั้นคนขับจะเก็บหน้างานตามเส้นทางจริง หากจองรับส่งสนามบินในคำสั่งซื้อเดียวกัน จะยกเว้นค่าข้ามเขตทั้งหมด',
+    vi:
+      'Khi đặt trên ứng dụng, phí liên vùng theo điểm đón và điểm trả được tính tự động và hiển thị ở trang thanh toán. Nếu có điểm dừng ở xa, phần đó tài xế sẽ thu trực tiếp trong ngày theo lộ trình thực tế. Đặt thêm đưa đón sân bay trong cùng đơn thì được miễn hoàn toàn phí liên vùng.',
+    ms:
+      'Apabila menempah dalam aplikasi, caj merentas kawasan untuk tempat ambil dan tempat turun dikira secara automatik dan dipaparkan di halaman pembayaran. Jika ada persinggahan yang lebih jauh, bahagian itu dikutip oleh pemandu pada hari tersebut mengikut laluan sebenar. Tambah transfer lapangan terbang dalam tempahan yang sama dan caj ini dikecualikan sepenuhnya.',
+    id:
+      'Saat memesan di aplikasi, biaya lintas wilayah untuk titik jemput dan titik antar dihitung otomatis dan ditampilkan di halaman pembayaran. Jika ada tempat singgah yang lebih jauh, bagian itu ditagih oleh sopir di hari perjalanan sesuai rute sebenarnya. Tambahkan antar jemput bandara pada pesanan yang sama dan biaya ini dibebaskan sepenuhnya.',
+    fil:
+      'Kapag nag-book sa app, awtomatikong kinukuwenta ang cross-region fee para sa pick-up at drop-off at makikita ito sa payment page. Kung may stop na malayo, ang bahaging iyon ay sisingilin ng driver sa mismong araw base sa aktwal na ruta. Magdagdag ng airport transfer sa parehong booking at libre na ang cross-region fee.',
   },
   compareLink: {
     'zh-TW': '→ 桃園機場到台北：機捷、客運、計程車、接送怎麼選？',
