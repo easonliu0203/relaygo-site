@@ -2054,6 +2054,26 @@
       transition: color 0.3s;
     }
     .footer-col a:hover { color: var(--accent); }
+    .footer-cards {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 20px 0;
+      font-size: 13px;
+      color: var(--gray-500);
+    }
+    .footer-card-list { display: flex; gap: 10px; }
+    .footer-card {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 38px;
+      background: #fff;
+      border-radius: 6px;
+    }
+    .footer-card svg { width: 44px; height: 24px; display: block; }
     .footer-bottom {
       display: flex;
       justify-content: space-between;
@@ -2251,6 +2271,7 @@
       .cta-section h2 { font-size: 28px; }
       .pricing-tabs { flex-direction: column; align-items: center; }
       .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .footer-cards { justify-content: center; }
     }
 
     /* 極小螢幕：導覽列縮排，確保價格方案快捷鈕不擠壓 */
