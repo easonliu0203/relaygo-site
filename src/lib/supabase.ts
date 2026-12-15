@@ -144,7 +144,7 @@ export async function getPricingTables(): Promise<PricingTables> {
 // Same table the backend /api/pricing/charter-surcharge uses.
 export type CrossRegionRates = { freeKm: number; rates: Record<string, number> };
 
-const CROSS_REGION_FALLBACK: CrossRegionRates = { freeKm: 50, rates: { S: 4, M: 8, L: 12, XL: 16 } };
+const CROSS_REGION_FALLBACK: CrossRegionRates = { freeKm: 50, rates: { S: 10, M: 10, L: 12, XL: 16 } };
 
 export async function getCrossRegionRates(): Promise<CrossRegionRates> {
   const rows = await safeJson<{ vehicle_type: string; rate_per_km: number; free_km: number }[]>(

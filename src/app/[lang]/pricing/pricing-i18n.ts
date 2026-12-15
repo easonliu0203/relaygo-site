@@ -216,41 +216,51 @@ export const UI: Record<string, L> = {
     id: 'Cara Menghitung Biaya Lintas Wilayah',
     fil: 'Paano Kinakalkula ang Cross-Region Fee',
   },
-  // {free} = 免費公里數（cross_region_km_rates.free_km）
+  // {free} = 免費公里數（cross_region_km_rates.free_km）；{full} = 全額收費上限公里（200）
   surchargeDesc: {
     'zh-TW':
-      '包車行程以「行程所在的城市」為中心計算。上車、下車和行程中停靠的地點都在這個城市附近，就不用付跨區費；只要有地點離行程城市比較遠，路程超過 {free} 公里的部分才按公里加收。',
+      '包車行程以「行程所在的城市」為中心計算。上車、下車和行程中停靠的地點都在這個城市附近，就不用付跨區費；只要有地點離行程城市比較遠，就按實際開車的「來回」公里數收費（司機要開過去再開回來）：來回 {free} 公里內免費，{free}～{full} 公里按每公里費率收，超過 {full} 公里的部分半價。',
     'zh-CN':
-      '包车行程以“行程所在城市”为中心计算。上车点、下车点和行程中途停靠的地点都在这座城市附近，就不收跨区费；只要有地点离行程城市较远，路程超过 {free} 公里的部分才按公里加收。',
+      '包车行程以“行程所在城市”为中心计算。上车点、下车点和行程中途停靠的地点都在这座城市附近，就不收跨区费；只要有地点离行程城市较远，就按实际驾车的“往返”公里数收费（司机要开过去再开回来）：往返 {free} 公里内免费，{free}～{full} 公里按每公里费率收取，超过 {full} 公里的部分半价。',
     en:
-      'Each charter is priced around the city your tour is in. If your pick-up, drop-off and every stop along the way are near that city, there is no cross-region fee. Only when a place is farther away is the distance beyond {free} km charged per kilometre.',
+      'Each charter is priced around the city your tour is in. If your pick-up, drop-off and every stop along the way are near that city, there is no cross-region fee. If a place is farther away, the fee is based on the actual round-trip driving distance (the driver has to drive there and back): the first {free} km are free, {free}–{full} km are charged at the per-km rate, and anything beyond {full} km is half price.',
     ja:
-      '貸切ツアーは「ツアーの目的地の都市」を中心に計算します。乗車地・降車地・途中の立ち寄り先がすべてその都市の周辺なら、エリア外料金はかかりません。どこかが都市から離れている場合のみ、{free}kmを超えた距離に1kmごとの料金がかかります。',
+      '貸切ツアーは「ツアーの目的地の都市」を中心に計算します。乗車地・降車地・途中の立ち寄り先がすべてその都市の周辺なら、エリア外料金はかかりません。どこかが都市から離れている場合は、実際の運転距離の「往復」で計算します（ドライバーが往復するため）。往復{free}kmまでは無料、{free}〜{full}kmは1kmごとの料金、{full}kmを超えた分は半額です。',
     ko:
-      '전세 투어는 「투어 지역 도시」를 기준으로 계산합니다. 탑승지, 하차지, 중간 경유지가 모두 그 도시 근처라면 지역 외 요금은 없습니다. 어느 한 곳이라도 도시에서 멀리 떨어져 있을 때만 {free}km를 넘는 거리에 대해 km당 요금이 부과됩니다.',
+      '전세 투어는 「투어 지역 도시」를 기준으로 계산합니다. 탑승지, 하차지, 중간 경유지가 모두 그 도시 근처라면 지역 외 요금은 없습니다. 어느 한 곳이라도 멀리 떨어져 있으면 실제 운전 거리의 「왕복」 km로 계산합니다(기사님이 갔다가 돌아와야 하므로). 왕복 {free}km까지는 무료, {free}~{full}km는 km당 요금, {full}km를 넘는 부분은 반값입니다.',
     th:
-      'ทัวร์เหมารถคิดจาก "เมืองที่ไปเที่ยว" เป็นศูนย์กลาง ถ้าจุดรับ จุดส่ง และจุดแวะระหว่างทางอยู่ใกล้เมืองนั้นทั้งหมด จะไม่มีค่าข้ามเขต แต่ถ้ามีจุดใดอยู่ไกลจากเมืองนั้น จะคิดเพิ่มเป็นรายกิโลเมตรเฉพาะระยะทางที่เกิน {free} กม.',
+      'ทัวร์เหมารถคิดจาก "เมืองที่ไปเที่ยว" เป็นศูนย์กลาง ถ้าจุดรับ จุดส่ง และจุดแวะระหว่างทางอยู่ใกล้เมืองนั้นทั้งหมด จะไม่มีค่าข้ามเขต ถ้ามีจุดใดอยู่ไกล จะคิดตามระยะขับรถจริงแบบ "ไป-กลับ" (เพราะคนขับต้องขับไปและขับกลับ) ไป-กลับ {free} กม. แรกฟรี {free}–{full} กม. คิดตามอัตราต่อกิโลเมตร ส่วนที่เกิน {full} กม. คิดครึ่งราคา',
     vi:
-      'Tour thuê xe được tính theo “thành phố nơi diễn ra tour”. Nếu điểm đón, điểm trả và các điểm dừng trên đường đều gần thành phố đó thì không mất phí liên vùng. Chỉ khi có điểm nằm xa thành phố, phần quãng đường vượt quá {free} km mới tính phí theo km.',
+      'Tour thuê xe được tính theo “thành phố nơi diễn ra tour”. Nếu điểm đón, điểm trả và các điểm dừng trên đường đều gần thành phố đó thì không mất phí liên vùng. Nếu có điểm nằm xa, phí tính theo quãng đường lái xe thực tế “khứ hồi” (tài xế phải lái đi và lái về): {free} km khứ hồi đầu tiên miễn phí, {free}–{full} km tính theo giá mỗi km, phần vượt quá {full} km giảm một nửa.',
     ms:
-      'Caj sewa kereta dikira berdasarkan bandar lokasi tur anda. Jika tempat ambil, tempat turun dan semua persinggahan sepanjang perjalanan berada berhampiran bandar itu, tiada caj merentas kawasan. Hanya jika ada lokasi yang lebih jauh, jarak melebihi {free} km dikenakan caj setiap kilometer.',
+      'Caj sewa kereta dikira berdasarkan bandar lokasi tur anda. Jika tempat ambil, tempat turun dan semua persinggahan berada berhampiran bandar itu, tiada caj merentas kawasan. Jika ada lokasi yang lebih jauh, caj dikira mengikut jarak pemanduan sebenar pergi dan balik (pemandu perlu memandu ke sana dan pulang): {free} km pertama percuma, {free}–{full} km dikenakan kadar sekilometer, dan jarak melebihi {full} km separuh harga.',
     id:
-      'Biaya charter dihitung dari kota tempat tur Anda berlangsung. Jika titik jemput, titik antar, dan semua tempat singgah di perjalanan berada dekat kota tersebut, tidak ada biaya lintas wilayah. Hanya jika ada lokasi yang lebih jauh, jarak yang melebihi {free} km dikenakan biaya per kilometer.',
+      'Biaya charter dihitung dari kota tempat tur Anda berlangsung. Jika titik jemput, titik antar, dan semua tempat singgah berada dekat kota tersebut, tidak ada biaya lintas wilayah. Jika ada lokasi yang lebih jauh, biaya dihitung dari jarak berkendara sebenarnya pulang-pergi (sopir harus menyetir ke sana dan kembali): {free} km pertama gratis, {free}–{full} km dikenakan tarif per km, dan jarak di atas {full} km setengah harga.',
     fil:
-      'Ang charter ay kinukuwenta base sa lungsod kung saan ang tour mo. Kung malapit sa lungsod na iyon ang pick-up, drop-off at lahat ng stop sa daan, walang cross-region fee. Kapag may lugar na malayo, ang distansyang lampas sa {free} km lang ang sisingilin kada kilometro.',
+      'Ang charter ay kinukuwenta base sa lungsod kung saan ang tour mo. Kung malapit sa lungsod na iyon ang pick-up, drop-off at lahat ng stop sa daan, walang cross-region fee. Kapag may lugar na malayo, ang singil ay base sa aktwal na round-trip na layo ng biyahe (kailangang pumunta at bumalik ng driver): libre ang unang {free} km, ang {free}–{full} km ay may singil kada km, at kalahating presyo na ang lampas sa {full} km.',
   },
-  // {km} = 台北市→新竹市估算路程；{free}；{excess} = 超出公里數
+  // {km} = 台北市→宜蘭市開車單程公里；{rt} = 來回公里；{free}
   surchargeExample: {
-    'zh-TW': '舉例：在台北市上車，包新竹的行程。台北市到新竹市路程約 {km} 公里，超過 {free} 公里的約 {excess} 公里要收跨區費：',
-    'zh-CN': '举例：在台北市上车，包新竹的行程。台北市到新竹市路程约 {km} 公里，超过 {free} 公里的约 {excess} 公里需收跨区费：',
-    en: 'Example: you are picked up in Taipei City for a Hsinchu tour. Taipei to Hsinchu is about {km} km by road, so the roughly {excess} km beyond {free} km is charged:',
-    ja: '例：台北市で乗車し、新竹のツアーを貸切る場合。台北市から新竹市までは道のりで約{km}km、{free}kmを超える約{excess}km分にエリア外料金がかかります：',
-    ko: '예시: 타이베이시에서 탑승해 신주 투어를 이용하는 경우, 타이베이시→신주시는 도로 거리 약 {km}km로 {free}km를 넘는 약 {excess}km에 지역 외 요금이 부과됩니다:',
-    th: 'ตัวอย่าง: ขึ้นรถที่เมืองไทเป แล้วเหมาทัวร์ซินจู๋ ไทเปถึงซินจู๋ระยะทางถนนประมาณ {km} กม. ส่วนที่เกิน {free} กม. ประมาณ {excess} กม. จะคิดค่าข้ามเขต:',
-    vi: 'Ví dụ: bạn lên xe ở thành phố Đài Bắc để đi tour Tân Trúc. Đài Bắc đến Tân Trúc khoảng {km} km đường bộ, nên khoảng {excess} km vượt quá {free} km sẽ tính phí liên vùng:',
-    ms: 'Contoh: anda diambil di Bandar Taipei untuk tur Hsinchu. Jarak jalan raya Taipei ke Hsinchu kira-kira {km} km, jadi kira-kira {excess} km yang melebihi {free} km dikenakan caj:',
-    id: 'Contoh: Anda dijemput di Kota Taipei untuk tur Hsinchu. Jarak jalan Taipei ke Hsinchu sekitar {km} km, jadi sekitar {excess} km yang melebihi {free} km dikenakan biaya:',
-    fil: 'Halimbawa: susunduin ka sa Taipei City para sa Hsinchu tour. Mga {km} km ang biyahe mula Taipei hanggang Hsinchu, kaya ang mga {excess} km na lampas sa {free} km ang sisingilin:',
+    'zh-TW':
+      '舉例：在台北市上車、下車，包宜蘭的行程。台北市到宜蘭市開車約 {km} 公里，來回約 {rt} 公里，扣掉免費的 {free} 公里，跨區費：',
+    'zh-CN':
+      '举例：在台北市上下车，包宜兰的行程。台北市到宜兰市驾车约 {km} 公里，往返约 {rt} 公里，扣除免费的 {free} 公里，跨区费：',
+    en:
+      'Example: you are picked up and dropped off in Taipei City for a Yilan tour. Taipei to Yilan is about {km} km by car, about {rt} km round trip. After the free {free} km, the cross-region fee is:',
+    ja:
+      '例：台北市で乗降車し、宜蘭のツアーを貸切る場合。台北市から宜蘭市までは車で約{km}km、往復約{rt}km。無料の{free}kmを差し引いたエリア外料金は：',
+    ko:
+      '예시: 타이베이시에서 타고 내리며 이란 투어를 이용하는 경우, 타이베이시→이란시는 차로 약 {km}km, 왕복 약 {rt}km입니다. 무료 {free}km를 뺀 지역 외 요금은:',
+    th:
+      'ตัวอย่าง: ขึ้นและลงรถที่เมืองไทเป เหมาทัวร์อี๋หลาน ไทเปถึงอี๋หลานขับรถประมาณ {km} กม. ไป-กลับประมาณ {rt} กม. หักระยะฟรี {free} กม. แล้ว ค่าข้ามเขตคือ:',
+    vi:
+      'Ví dụ: bạn lên và xuống xe ở thành phố Đài Bắc, thuê tour Nghi Lan. Đài Bắc đến Nghi Lan khoảng {km} km lái xe, khứ hồi khoảng {rt} km. Trừ {free} km miễn phí, phí liên vùng là:',
+    ms:
+      'Contoh: anda diambil dan dihantar di Bandar Taipei untuk tur Yilan. Taipei ke Yilan kira-kira {km} km memandu, kira-kira {rt} km pergi dan balik. Selepas {free} km percuma, caj merentas kawasan ialah:',
+    id:
+      'Contoh: Anda dijemput dan diantar di Kota Taipei untuk tur Yilan. Taipei ke Yilan sekitar {km} km berkendara, sekitar {rt} km pulang-pergi. Setelah {free} km gratis, biaya lintas wilayahnya:',
+    fil:
+      'Halimbawa: susunduin at ihahatid ka sa Taipei City para sa Yilan tour. Mga {km} km ang biyahe mula Taipei hanggang Yilan, mga {rt} km balikan. Pagkatapos ng libreng {free} km, ang cross-region fee ay:',
   },
   // {rate} = 每公里費率
   surchargePerKm: {

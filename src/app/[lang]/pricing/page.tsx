@@ -68,19 +68,16 @@ export async function generateMetadata({
 const AIRPORT_KEYS = ['tpe', 'tsa', 'rmq', 'khh'] as const;
 const VEHICLE_ORDER = ['S', 'M', 'L', 'XL'];
 
-// 跨區費舉例：台北市 → 新竹市，跟後端 /api/pricing/charter-surcharge 同一套算法
-// （城市中心直線距離 × 1.3 路程係數，超過 free_km 的部分 × 每公里費率）
-const TAIPEI_CENTER = { lat: 25.033, lng: 121.5654 };
-const HSINCHU_CENTER = { lat: 24.8138, lng: 120.9675 };
-const ROAD_FACTOR = 1.3;
+// 跨區費舉例：台北市 → 宜蘭市，跟後端 /api/pricing/charter-surcharge 同一套算法
+// （services/charterSurcharge.ts）：實際開車「來回」公里；free_km 內免費、到 200 km 全額、200 km 以上半價。
+// 單程公里數是 Google 地圖查的實際開車距離（2026-12 查）。
+const EXAMPLE_ONE_WAY_KM = 64;
+const FULL_RATE_UNTIL_KM = 200;
 
-function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
-  const R = 6371;
-  const rad = (d: number) => (d * Math.PI) / 180;
-  const dLat = rad(b.lat - a.lat);
-  const dLng = rad(b.lng - a.lng);
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
-  return R * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+function tieredSurcharge(roundTripKm: number, rate: number, freeKm: number) {
+  const fullKm = Math.max(0, Math.min(roundTripKm, FULL_RATE_UNTIL_KM) - freeKm);
+  const farKm = Math.max(0, roundTripKm - Math.max(FULL_RATE_UNTIL_KM, freeKm));
+  return Math.round(fullKm * rate + farKm * rate * 0.5);
 }
 
 function fill(template: string, vars: Record<string, string | number>) {
@@ -98,13 +95,13 @@ export default async function PricingPage({ params }: { params: { lang: string }
   const canonical = `https://relaygo.pro${langPrefix}/pricing`;
 
   const [pricing, crossRegion] = await Promise.all([getPricingTables(), getCrossRegionRates()]);
-  const exampleRoadKm = haversineKm(TAIPEI_CENTER, HSINCHU_CENTER) * ROAD_FACTOR;
-  const exampleExcessKm = Math.max(0, exampleRoadKm - crossRegion.freeKm);
+  const exampleRoundTripKm = EXAMPLE_ONE_WAY_KM * 2;
   const fullWidth = locale === 'zh-TW' || locale === 'zh-CN' || locale === 'ja';
   const surchargeVars = {
     free: crossRegion.freeKm,
-    km: Math.round(exampleRoadKm),
-    excess: Math.round(exampleExcessKm),
+    full: FULL_RATE_UNTIL_KM,
+    km: EXAMPLE_ONE_WAY_KM,
+    rt: exampleRoundTripKm,
   };
   const airportTypes = VEHICLE_ORDER.filter((v) => pricing.airport[v]);
   const charterTypes = VEHICLE_ORDER.filter((v) => pricing.charter[v]);
@@ -277,7 +274,7 @@ export default async function PricingPage({ params }: { params: { lang: string }
               <li key={vt}>
                 {VEHICLE_NAMES[vt][locale]}
                 {fullWidth ? '：' : ': '}
-                {nt(Math.round(exampleExcessKm * crossRegion.rates[vt]))}
+                {nt(tieredSurcharge(exampleRoundTripKm, crossRegion.rates[vt], crossRegion.freeKm))}
                 {fullWidth ? '（' : ' ('}
                 {fill(t('surchargePerKm'), { rate: crossRegion.rates[vt] })}
                 {fullWidth ? '）' : ')'}

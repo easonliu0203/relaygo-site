@@ -229,7 +229,7 @@ export default function ConfirmContent({ initialLang }: { initialLang: Locale })
           setSurcharge(res.data.surcharge || 0);
           if (res.data.surcharge > 0) {
             const d = res.data;
-            setSurchargeInfo(`${d.estimated_road_km || d.straight_distance_km || 0}km，超出${d.free_km || 50}km 部分 × ${formatPrice(d.rate_per_km)}/km`);
+            setSurchargeInfo(`↔ ${Math.round(d.round_trip_km || d.estimated_road_km || 0)} km`);
           }
         }
       })
