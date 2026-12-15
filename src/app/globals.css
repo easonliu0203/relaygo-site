@@ -1851,6 +1851,21 @@
       color: var(--gray-700);
       margin: 0;
     }
+    .legal-doc-body {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--gray-700);
+    }
+    .legal-doc-body h4 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark);
+      margin: 32px 0 10px;
+    }
+    .legal-doc-body ul, .legal-doc-body ol { padding-left: 22px; margin: 0 0 12px; }
+    .legal-doc-body p { margin: 0 0 12px; }
+    .legal-doc-body table { border-collapse: collapse; margin: 8px 0 16px; }
+    .legal-doc-body th, .legal-doc-body td { border: 1px solid var(--gray-200, #e5e7eb); padding: 6px 12px; }
     .pricing-included {
       margin: 0;
       padding-left: 22px;

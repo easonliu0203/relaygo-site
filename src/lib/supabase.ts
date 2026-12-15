@@ -228,3 +228,22 @@ export async function getServiceCases(limit?: number): Promise<ServiceCase[]> {
 export function localizedCaption(c: ServiceCase, lang: string): string {
   return c.captions[lang] || c.captions['en'] || c.captions['zh-TW'] || '';
 }
+
+// Customer cancellation & refund policy — same row the app and the booking
+// confirm page show, so editing it in web-admin updates every surface.
+export const CANCELLATION_POLICY_ID = 'd3c9461a-b790-4e5b-a898-7d95d54d824b';
+
+export interface LegalDoc {
+  content: string;
+  content_i18n: Record<string, string> | null;
+  version: number;
+  updated_at: string;
+}
+
+export async function getCancellationPolicy(): Promise<LegalDoc | null> {
+  const rows = await safeJson<LegalDoc[]>(
+    `${SUPABASE_URL}/legal_documents?id=eq.${CANCELLATION_POLICY_ID}&select=content,content_i18n,version,updated_at`,
+    []
+  );
+  return rows[0] || null;
+}

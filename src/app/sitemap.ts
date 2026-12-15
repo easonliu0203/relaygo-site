@@ -50,6 +50,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
 
     entries.push({
+      url: `${base}${prefix}/cancellation-policy`,
+      lastModified: copyLastMod,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    });
+
+    entries.push({
       url: `${base}${prefix}/faq`,
       lastModified: copyLastMod,
       changeFrequency: 'monthly',

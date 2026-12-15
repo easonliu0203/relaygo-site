@@ -781,6 +781,7 @@ ${homeFaqHtml}
           <h4 data-i18n="footer_legal">法律條款</h4>
           <a href="https://easonliu0203.github.io/relaygo-privacy-policy/customer.html" target="_blank" rel="noopener" data-i18n="footer_customer_privacy">客戶隱私權政策</a>
           <a href="https://easonliu0203.github.io/relaygo-privacy-policy/driver.html" target="_blank" rel="noopener" data-i18n="footer_driver_privacy">司機隱私權政策</a>
+          <a href="${langPrefix}/cancellation-policy" data-i18n="footer_cancellation">取消與退款政策</a>
         </div>
         <div class="footer-col">
           <h4 data-i18n="footer_contact">聯絡我們</h4>
