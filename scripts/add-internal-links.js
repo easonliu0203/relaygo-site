@@ -27,6 +27,7 @@ const TITLES = {
   'kaohsiung-mountain-heritage': { 'zh-TW': '高雄山城一日遊', 'zh-CN': '高雄山城一日游', en: 'Kaohsiung Highlands', ja: '高雄郊外 山城と客家文化の旅' },
   'taroko-gorge': { 'zh-TW': '太魯閣一日遊', 'zh-CN': '太鲁阁一日游', en: 'Taroko Gorge Day Trip', ja: '太魯閣峡谷 日帰りチャーター' },
   'taichung-gaomei-rainbow': { 'zh-TW': '台中高美濕地・彩虹眷村一日遊', 'zh-CN': '台中高美湿地・彩虹眷村一日游', en: 'Taichung Gaomei & Rainbow Village', ja: '台中 高美湿地・彩虹眷村 日帰りチャーター' },
+  'hsinchu-neiwan-beipu': { 'zh-TW': '新竹內灣・北埔客家一日遊', 'zh-CN': '新竹内湾・北埔客家一日游', en: 'Hsinchu Neiwan & Beipu Hakka Day Trip', ja: '新竹 内湾・北埔 客家チャーター' },
 };
 
 // Related guide mapping — contextually relevant, not random
@@ -37,16 +38,17 @@ const RELATED = {
   'yilan': ['taipei-jiufen-shifen', 'yangmingshan', 'taoyuan-daxi'],
   'yangmingshan': ['north-coast', 'taipei-jiufen-shifen', 'taoyuan-daxi'],
   'north-coast': ['yehliu-shifen-jiufen', 'yangmingshan', 'taipei-jiufen-shifen'],
-  'taoyuan-daxi': ['yangmingshan', 'yilan', 'north-coast'],
+  'taoyuan-daxi': ['yangmingshan', 'hsinchu-neiwan-beipu', 'north-coast'],
   'sun-moon-lake': ['alishan-forest', 'taichung-gaomei-rainbow', 'taroko-gorge'],
   'alishan-forest': ['sun-moon-lake', 'taichung-gaomei-rainbow', 'tainan-salt-coast'],
   'tainan-salt-coast': ['tainan-heritage', 'kaohsiung-port-art', 'alishan-forest'],
   'tainan-heritage': ['tainan-salt-coast', 'kaohsiung-port-art', 'alishan-forest'],
   'kenting-south': ['kaohsiung-port-art', 'kaohsiung-mountain-heritage', 'tainan-salt-coast'],
   'kaohsiung-port-art': ['kaohsiung-mountain-heritage', 'kenting-south', 'tainan-heritage'],
-  'kaohsiung-mountain-heritage': ['kaohsiung-port-art', 'kenting-south', 'alishan-forest'],
+  'kaohsiung-mountain-heritage': ['kaohsiung-port-art', 'kenting-south', 'hsinchu-neiwan-beipu'],
   'taroko-gorge': ['yilan', 'sun-moon-lake', 'taipei-jiufen-shifen'],
   'taichung-gaomei-rainbow': ['sun-moon-lake', 'alishan-forest', 'taoyuan-daxi'],
+  'hsinchu-neiwan-beipu': ['taoyuan-daxi', 'yilan', 'kaohsiung-mountain-heritage'],
 };
 
 // Context phrases explaining WHY this guide is related
@@ -67,6 +69,7 @@ const CONTEXT_ZH = {
   'kaohsiung-mountain-heritage': '月世界、佛光山、美濃客家村深度遊',
   'taroko-gorge': '太魯閣峽谷的壯麗步道體驗',
   'taichung-gaomei-rainbow': '高美濕地追夕陽、彩虹眷村拍美照、宮原眼科吃冰',
+  'hsinchu-neiwan-beipu': '內灣老街野薑花粽、北埔擂茶體驗、城隍廟口美食巡禮',
 };
 
 const CONTEXT_ZH_CN = {
@@ -86,6 +89,7 @@ const CONTEXT_ZH_CN = {
   'kaohsiung-mountain-heritage': '月世界、佛光山、美浓客家村深度游',
   'taroko-gorge': '太鲁阁峡谷的壮丽步道体验',
   'taichung-gaomei-rainbow': '高美湿地追夕阳、彩虹眷村拍美照、宫原眼科吃冰',
+  'hsinchu-neiwan-beipu': '内湾老街野姜花粽、北埔擂茶体验、城隍庙口美食巡礼',
 };
 
 const CONTEXT_JA = {
@@ -105,6 +109,7 @@ const CONTEXT_JA = {
   'kaohsiung-mountain-heritage': '月世界・佛光山・美濃客家の奥深い高雄',
   'taroko-gorge': '大理石の大峡谷・太魯閣の絶景',
   'taichung-gaomei-rainbow': '高美湿地の夕日・彩虹眷村のアート・宮原眼科のアイス',
+  'hsinchu-neiwan-beipu': '内湾老街のショウガの花ちまき・北埔の擂茶体験・城隍廟の屋台グルメ',
 };
 
 const CONTEXT_EN = {
@@ -124,6 +129,7 @@ const CONTEXT_EN = {
   'kaohsiung-mountain-heritage': 'Moon World, Fo Guang Shan, Hakka village deep dive',
   'taroko-gorge': 'Taroko Gorge\'s magnificent trail experience',
   'taichung-gaomei-rainbow': 'Gaomei Wetland sunset, Rainbow Village art, and Miyahara ice cream',
+  'hsinchu-neiwan-beipu': 'Neiwan wild ginger dumplings, Beipu lei cha tea, and City God Temple street food',
 };
 
 // ko/th/vi/ms/id/fil have no dictionary here yet: they fall back to English and
